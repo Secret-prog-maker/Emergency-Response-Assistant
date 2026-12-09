@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERA.HealthProfilePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#EAEDED">
+    <Grid RowDefinitions="62,3,*">
+        <Grid Padding="12,0" ColumnDefinitions="44,*" BackgroundColor="#232F3E">
+            <Button Text="‹" WidthRequest="44" HeightRequest="44" Padding="0" CornerRadius="9"
+                    BackgroundColor="#37475A" TextColor="White" FontSize="30" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Margin="11,0,0,0" Text="Health profile" FontSize="17.5"
+                   FontAttributes="Bold" TextColor="White" VerticalTextAlignment="Center" />
+        </Grid>
+        <BoxView Grid.Row="1" BackgroundColor="#FF9900" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,22,20,32" Spacing="14">
+                <Border Padding="14" BackgroundColor="#FFF4E5" Stroke="#F3A847">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label FontSize="12.5" TextColor="#232F3E"
+                           Text="Everything here is optional. Only share what you are comfortable with. It is shown only to the school nurse, to help them respond faster in an emergency." />
+                </Border>
+
+                <Label Text="Full name" FontAttributes="Bold" TextColor="#232F3E" />
+                <Entry x:Name="FullNameEntry" Placeholder="e.g. Franzen Mae Lagustan" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Blood type" FontAttributes="Bold" TextColor="#232F3E" />
+                <Picker x:Name="BloodTypePicker" Title="Select (optional)" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Allergies (food, medicine, insects)" FontAttributes="Bold" TextColor="#232F3E" />
+                <Editor x:Name="AllergiesEditor" Placeholder="e.g. Peanuts, penicillin. Write 'None' if none." HeightRequest="80" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Health conditions to be aware of" FontAttributes="Bold" TextColor="#232F3E" />
+                <Editor x:Name="ConditionsEditor" Placeholder="e.g. Asthma, diabetes" HeightRequest="80" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Regular medication (if any)" FontAttributes="Bold" TextColor="#232F3E" />
+                <Entry x:Name="MedicationsEntry" Placeholder="e.g. Inhaler" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Emergency contact" FontAttributes="Bold" TextColor="#232F3E" />
+                <Entry x:Name="GuardianNameEntry" Placeholder="Parent / guardian name" BackgroundColor="White" TextColor="#232F3E" />
+                <Entry x:Name="GuardianPhoneEntry" Placeholder="Phone number" Keyboard="Telephone" BackgroundColor="White" TextColor="#232F3E" />
+
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="ConsentCheck" Color="#232F3E" />
+                    <Label Text="I agree to share this with the school nurse for emergency use." VerticalOptions="Center" FontSize="12.5" TextColor="#232F3E" WidthRequest="280" />
+                </HorizontalStackLayout>
+
+                <Button Text="Save profile" HeightRequest="48" BackgroundColor="#232F3E" TextColor="White" CornerRadius="8" FontAttributes="Bold" Clicked="OnSaveClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

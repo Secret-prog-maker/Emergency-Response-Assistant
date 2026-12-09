@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210">
+          <rect width="620" height="210" rx="18" fill="#F7F8F8"/>
+          <circle cx="112" cy="105" r="70" fill="#FFF4E5"/>
+          <path d="M73 70h65v18h-13v21h-16V88H92v21H76V88H63V70z" fill="#FFFFFF" stroke="#232F3E" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M99 109v18m19-18v18m19-18v18" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
+          <path d="M89 143c0-9 8-12 8-20 7 8 8 12 8 20a8 8 0 0 1-16 0zm25 2c0-8 7-11 7-18 6 7 7 10 7 18a7 7 0 0 1-14 0z" fill="#60A5FA"/>
+          <text x="220" y="90" fill="#232F3E" font-family="Arial,sans-serif" font-size="26" font-weight="700">COOL WITH RUNNING WATER</text>
+          <text x="220" y="126" fill="#37475A" font-family="Arial,sans-serif" font-size="17">Cool a minor burn; remove tight items.</text>
+          <text x="220" y="158" fill="#565959" font-family="Arial,sans-serif" font-size="14">Do not apply ice, butter, or creams.</text>
+        </svg>

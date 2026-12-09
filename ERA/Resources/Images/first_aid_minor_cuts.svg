@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210">
+          <rect width="620" height="210" rx="18" fill="#F7F8F8"/>
+          <circle cx="112" cy="105" r="70" fill="#FFF4E5"/>
+          <rect x="57" y="83" width="110" height="44" rx="15" fill="#FFFFFF" stroke="#232F3E" stroke-width="4" transform="rotate(-18 112 105)"/>
+          <rect x="96" y="81" width="34" height="48" rx="8" fill="#FF9900" stroke="#232F3E" stroke-width="3" transform="rotate(-18 112 105)"/>
+          <circle cx="109" cy="103" r="4" fill="#FFFFFF"/><circle cx="119" cy="107" r="4" fill="#FFFFFF"/>
+          <text x="220" y="90" fill="#232F3E" font-family="Arial,sans-serif" font-size="27" font-weight="700">PRESS • RINSE • COVER</text>
+          <text x="220" y="126" fill="#37475A" font-family="Arial,sans-serif" font-size="17">Use clean gauze or a clean dressing.</text>
+          <text x="220" y="158" fill="#565959" font-family="Arial,sans-serif" font-size="14">Ask a school adult or nurse for help.</text>
+        </svg>

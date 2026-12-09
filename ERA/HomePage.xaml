@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ERA"
+             x:Class="ERA.HomePage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#EAEDED">
+
+    <Grid
+        RowDefinitions="62,3,*,64"
+        BackgroundColor="#EAEDED">
+
+        <!-- Top app bar -->
+        <Grid
+            Grid.Row="0"
+            Padding="16,0"
+            ColumnDefinitions="Auto,*,Auto"
+            BackgroundColor="#232F3E">
+
+            <Border
+                Grid.Column="0"
+                Padding="8,4"
+                BackgroundColor="White"
+                Stroke="White"
+                StrokeThickness="0"
+                VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="7" />
+                </Border.StrokeShape>
+                <Image
+                    Source="era_logo.png"
+                    WidthRequest="50"
+                    HeightRequest="45"
+                    Aspect="AspectFit" />
+            </Border>
+
+            <Label
+                Grid.Column="1"
+                Margin="11,0,0,0"
+                Text="Emergency Assistant"
+                FontSize="17.5"
+                FontAttributes="Bold"
+                TextColor="White"
+                LineBreakMode="TailTruncation"
+                VerticalTextAlignment="Center" />
+
+            <Button
+                Grid.Column="2"
+                Text="FL"
+                WidthRequest="44"
+                HeightRequest="44"
+                MinimumWidthRequest="44"
+                MinimumHeightRequest="44"
+                Padding="0"
+                CornerRadius="22"
+                BorderWidth="2"
+                BorderColor="White"
+                BackgroundColor="#FF9900"
+                TextColor="#232F3E"
+                FontSize="13.5"
+                FontAttributes="Bold"
+                AutomationProperties.Name="Student profile"
+                Clicked="OnProfileClicked" />
+        </Grid>
+
+        <!-- Orange accent edge below the header -->
+        <BoxView
+            Grid.Row="1"
+            HeightRequest="3"
+            BackgroundColor="#FF9900" />
+
+        <!-- Home content -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout
+                Padding="20,22,20,32"
+                Spacing="0">
+
+                <Label
+                    x:Name="HomeDateLabel"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    CharacterSpacing="1"
+                    TextColor="#37475A"
+                    Margin="0,0,0,6" />
+
+                <Label
+                    Text="Hi, Student"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="#232F3E"
+                    Margin="0,0,0,20" />
+
+                <!-- Emergency hero card -->
+                <Border
+                    Margin="0,0,0,24"
+                    Padding="0"
+                    Stroke="#37475A"
+                    StrokeThickness="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#232F3E" Offset="0.0" />
+                            <GradientStop Color="#37475A" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="#232F3E"
+                            Offset="0,8"
+                            Radius="22"
+                            Opacity="0.20" />
+                    </Border.Shadow>
+
+                    <Grid RowDefinitions="4,Auto">
+                        <BoxView
+                            Grid.Row="0"
+                            HeightRequest="4"
+                            BackgroundColor="#FF9900" />
+
+                        <VerticalStackLayout
+                            Grid.Row="1"
+                            Padding="22,20,22,18"
+                            Spacing="18">
+
+                            <VerticalStackLayout Spacing="3">
+                                <Label
+                                    Text="Need help right now?"
+                                    FontSize="19"
+                                    FontAttributes="Bold"
+                                    TextColor="White" />
+                                <Label
+                                    Text="Send an alert to your clinic response team."
+                                    FontSize="14"
+                                    TextColor="#D5DBDB" />
+                            </VerticalStackLayout>
+
+                            <Button
+                                Text="EMERGENCY"
+                                WidthRequest="154"
+                                HeightRequest="154"
+                                MinimumWidthRequest="154"
+                                MinimumHeightRequest="154"
+                                Padding="0"
+                                CornerRadius="77"
+                                BorderColor="#FF9900"
+                                BorderWidth="4"
+                                BackgroundColor="#D32F2F"
+                                TextColor="White"
+                                FontSize="14.5"
+                                CharacterSpacing="0.8"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"
+                                AutomationProperties.Name="Request emergency help"
+                                Clicked="OnEmergencyClicked">
+                                <Button.Shadow>
+                                    <Shadow
+                                        Brush="#000000"
+                                        Offset="0,6"
+                                        Radius="18"
+                                        Opacity="0.42" />
+                                </Button.Shadow>
+                            </Button>
+
+                            <Border
+                                Padding="12,10"
+                                BackgroundColor="#37475A"
+                                Stroke="#37475A"
+                                StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Label
+                                    Text="For immediate life-threatening danger, call your local emergency number if you can."
+                                    FontSize="12.5"
+                                    TextColor="#EAEDED" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Quick access cards -->
+                <Label
+                    Text="Quick access"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#232F3E"
+                    Margin="0,0,0,14" />
+
+                <!-- First-aid guide -->
+                <Border
+                    Margin="0,0,0,14"
+                    Padding="0"
+                    BackgroundColor="White"
+                    Stroke="#D5D9D9"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#232F3E" Offset="0,2" Radius="10" Opacity="0.08" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="4,38,*" ColumnSpacing="15">
+                        <BoxView Grid.Column="0" BackgroundColor="#FF9900" />
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="38"
+                            HeightRequest="38"
+                            BackgroundColor="#FFF4E5"
+                            Stroke="#FFE0B2"
+                            StrokeThickness="1"
+                            VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Path
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Data="M3,7 H21 V19.5 A2.5,2.5 0 0 1 18.5,22 H5.5 A2.5,2.5 0 0 1 3,19.5 Z M8,7 V5 A2,2 0 0 1 10,3 H14 A2,2 0 0 1 16,5 V7 M12,11 V16 M9.5,13.5 H14.5"
+                                Stroke="#232F3E"
+                                StrokeThickness="1.8"
+                                StrokeLineCap="Round"
+                                StrokeLineJoin="Round" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Margin="0,13,16,13"
+                            Spacing="1">
+                            <Label
+                                Text="First-aid guide"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#232F3E" />
+                            <Label
+                                Text="Simple safety steps"
+                                FontSize="13"
+                                TextColor="#565959" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Text=""
+                            Padding="0"
+                            BackgroundColor="Transparent"
+                            BorderColor="Transparent"
+                            BorderWidth="0"
+                            AutomationProperties.Name="First-aid guide, Simple safety steps"
+                            Clicked="OnFirstAidClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- My reports -->
+                <Border
+                    Margin="0,0,0,14"
+                    Padding="0"
+                    BackgroundColor="White"
+                    Stroke="#D5D9D9"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#232F3E" Offset="0,2" Radius="10" Opacity="0.08" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="4,38,*" ColumnSpacing="15">
+                        <BoxView Grid.Column="0" BackgroundColor="#FF9900" />
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="38"
+                            HeightRequest="38"
+                            BackgroundColor="#FFF4E5"
+                            Stroke="#FFE0B2"
+                            StrokeThickness="1"
+                            VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Path
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Data="M9,5 H7 A2,2 0 0 0 5,7 V19 A2,2 0 0 0 7,21 H17 A2,2 0 0 0 19,19 V7 A2,2 0 0 0 17,5 H15 M9,3 H15 V7 H9 Z M9,12 H15 M9,16 H13"
+                                Stroke="#232F3E"
+                                StrokeThickness="1.8"
+                                StrokeLineCap="Round"
+                                StrokeLineJoin="Round" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Margin="0,13,16,13"
+                            Spacing="1">
+                            <Label
+                                Text="My reports"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#232F3E" />
+                            <Label
+                                Text="View incident history"
+                                FontSize="13"
+                                TextColor="#565959" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Text=""
+                            Padding="0"
+                            BackgroundColor="Transparent"
+                            BorderColor="Transparent"
+                            BorderWidth="0"
+                            AutomationProperties.Name="My reports, View incident history"
+                            Clicked="OnMyReportsClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- School contacts -->
+                <Border
+                    Margin="0,0,0,14"
+                    Padding="0"
+                    BackgroundColor="White"
+                    Stroke="#D5D9D9"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#232F3E" Offset="0,2" Radius="10" Opacity="0.08" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="4,38,*" ColumnSpacing="15">
+                        <BoxView Grid.Column="0" BackgroundColor="#FF9900" />
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="38"
+                            HeightRequest="38"
+                            BackgroundColor="#FFF4E5"
+                            Stroke="#FFE0B2"
+                            StrokeThickness="1"
+                            VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Path
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Data="M22,16.92 V19.92 A2,2 0 0 1 19.82,21.92 A19.79,19.79 0 0 1 11.19,18.85 A19.5,19.5 0 0 1 5.19,12.85 A19.79,19.79 0 0 1 2.12,4.18 A2,2 0 0 1 4.11,2 H7.11 A2,2 0 0 1 9.11,3.72 C9.24,4.68 9.47,5.62 9.81,6.53 A2,2 0 0 1 9.36,8.64 L8.09,9.91 A16,16 0 0 0 14.09,15.91 L15.36,14.64 A2,2 0 0 1 17.47,14.19 C18.38,14.53 19.32,14.76 20.28,14.89 A2,2 0 0 1 22,16.92 Z"
+                                Stroke="#232F3E"
+                                StrokeThickness="1.7"
+                                StrokeLineCap="Round"
+                                StrokeLineJoin="Round" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Margin="0,13,16,13"
+                            Spacing="1">
+                            <Label
+                                Text="School contacts"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#232F3E" />
+                            <Label
+                                Text="Nurse &amp; security"
+                                FontSize="13"
+                                TextColor="#565959" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Text=""
+                            Padding="0"
+                            BackgroundColor="Transparent"
+                            BorderColor="Transparent"
+                            BorderWidth="0"
+                            AutomationProperties.Name="School contacts, Nurse and security"
+                            Clicked="OnContactsClicked" />
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom navigation styled like the prototype. Other screens are placeholders for now. -->
+        <Grid Grid.Row="3" BackgroundColor="#232F3E">
+            <BoxView
+                HeightRequest="1"
+                VerticalOptions="Start"
+                BackgroundColor="#37475A" />
+
+            <Grid ColumnDefinitions="*,*,*,*">
+                <!-- Home: current tab -->
+                <Grid Grid.Column="0" RowDefinitions="3,30,Auto,*" HeightRequest="64">
+                    <BoxView Grid.Row="0" WidthRequest="38" HeightRequest="3" HorizontalOptions="Center" BackgroundColor="#FF9900" />
+                    <Path
+                        Grid.Row="1"
+                        WidthRequest="23"
+                        HeightRequest="23"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Data="M3,9.5 L12,3 L21,9.5 V20 A1,1 0 0 1 20,21 H15 V15 H9 V21 H4 A1,1 0 0 1 3,20 V9.5 Z"
+                        Stroke="#FF9900"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeLineJoin="Round" />
+                    <Label Grid.Row="2" Text="Home" FontSize="12" FontAttributes="Bold" TextColor="#FF9900" HorizontalTextAlignment="Center" />
+                    <Button Grid.RowSpan="4" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="Home tab" Clicked="OnHomeTabClicked" />
+                </Grid>
+
+                <!-- First aid tab -->
+                <Grid Grid.Column="1" RowDefinitions="3,30,Auto,*" HeightRequest="64">
+                    <BoxView Grid.Row="0" WidthRequest="38" HeightRequest="3" HorizontalOptions="Center" BackgroundColor="Transparent" />
+                    <Path
+                        Grid.Row="1"
+                        WidthRequest="23"
+                        HeightRequest="23"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Data="M2,4 H8 A4,4 0 0 1 12,8 V21 A3,3 0 0 0 9,18 H2 Z M22,4 H16 A4,4 0 0 0 12,8 V21 A3,3 0 0 1 15,18 H22 Z"
+                        Stroke="#AEB6BF"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeLineJoin="Round" />
+                    <Label Grid.Row="2" Text="First aid" FontSize="12" TextColor="#AEB6BF" HorizontalTextAlignment="Center" />
+                    <Button Grid.RowSpan="4" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="First aid tab" Clicked="OnFirstAidTabClicked" />
+                </Grid>
+
+                <!-- History tab -->
+                <Grid Grid.Column="2" RowDefinitions="3,30,Auto,*" HeightRequest="64">
+                    <BoxView Grid.Row="0" WidthRequest="38" HeightRequest="3" HorizontalOptions="Center" BackgroundColor="Transparent" />
+                    <Path
+                        Grid.Row="1"
+                        WidthRequest="23"
+                        HeightRequest="23"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Data="M3,12 A9,9 0 1 0 6,5.3 L3,8 M3,3 V8 H8 M12,7 V12 L15,14"
+                        Stroke="#AEB6BF"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeLineJoin="Round" />
+                    <Label Grid.Row="2" Text="History" FontSize="12" TextColor="#AEB6BF" HorizontalTextAlignment="Center" />
+                    <Button Grid.RowSpan="4" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="History tab" Clicked="OnHistoryTabClicked" />
+                </Grid>
+
+                <!-- Contacts tab -->
+                <Grid Grid.Column="3" RowDefinitions="3,30,Auto,*" HeightRequest="64">
+                    <BoxView Grid.Row="0" WidthRequest="38" HeightRequest="3" HorizontalOptions="Center" BackgroundColor="Transparent" />
+                    <Path
+                        Grid.Row="1"
+                        WidthRequest="23"
+                        HeightRequest="23"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Data="M22,16.92 V19.92 A2,2 0 0 1 19.82,21.92 A19.79,19.79 0 0 1 11.19,18.85 A19.5,19.5 0 0 1 5.19,12.85 A19.79,19.79 0 0 1 2.12,4.18 A2,2 0 0 1 4.11,2 H7.11 A2,2 0 0 1 9.11,3.72 C9.24,4.68 9.47,5.62 9.81,6.53 A2,2 0 0 1 9.36,8.64 L8.09,9.91 A16,16 0 0 0 14.09,15.91 L15.36,14.64 A2,2 0 0 1 17.47,14.19 C18.38,14.53 19.32,14.76 20.28,14.89 A2,2 0 0 1 22,16.92 Z"
+                        Stroke="#AEB6BF"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeLineJoin="Round" />
+                    <Label Grid.Row="2" Text="Contacts" FontSize="12" TextColor="#AEB6BF" HorizontalTextAlignment="Center" />
+                    <Button Grid.RowSpan="4" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="Contacts tab" Clicked="OnContactsTabClicked" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ERA"
+             x:Class="ERA.ReportIncidentPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#EAEDED">
+
+    <Grid RowDefinitions="62,3,*" BackgroundColor="#EAEDED">
+        <!-- Back button, ERA logo, and Request Help title -->
+        <Grid Grid.Row="0" Padding="12,0" ColumnDefinitions="44,Auto,*" BackgroundColor="#232F3E">
+            <Button
+                Grid.Column="0"
+                Text="‹"
+                WidthRequest="44"
+                HeightRequest="44"
+                Padding="0"
+                CornerRadius="9"
+                BackgroundColor="#37475A"
+                BorderColor="#485A70"
+                BorderWidth="1"
+                TextColor="White"
+                FontSize="30"
+                AutomationProperties.Name="Back to home"
+                Clicked="OnBackClicked" />
+            <Border Grid.Column="1" Margin="11,0,0,0" Padding="8,4" BackgroundColor="White" Stroke="White" StrokeThickness="0" VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="7" />
+                </Border.StrokeShape>
+                <Image Source="era_logo.png" WidthRequest="58" HeightRequest="22" Aspect="AspectFit" />
+            </Border>
+            <Label Grid.Column="2" Margin="11,0,0,0" Text="Request Help" FontSize="17.5" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
+        </Grid>
+        <BoxView Grid.Row="1" HeightRequest="3" BackgroundColor="#FF9900" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,22,20,32" Spacing="18">
+                <Label Text="Request help" FontSize="23" FontAttributes="Bold" TextColor="#232F3E" />
+
+                <Border Padding="0" BackgroundColor="#FFF4E5" Stroke="#F3A847" StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="4,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#FF9900" />
+                        <Label Grid.Column="1" Margin="16,15" Text="If there is immediate danger, do not wait for this app. Call your local emergency number or alert a nearby adult." FontSize="13.5" FontAttributes="Bold" TextColor="#232F3E" />
+                    </Grid>
+                </Border>
+
+                <Label Text="Tell us what is happening so the right campus team can respond." FontSize="14" TextColor="#37475A" />
+
+                <!-- Severity / priority -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Emergency Severity / Priority" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Label Text="Choose the level that best matches how quickly campus help is needed." FontSize="13" TextColor="#565959" />
+
+                    <Border x:Name="LowSeverityCard" Padding="12" BackgroundColor="White" Stroke="#D5D9D9" StrokeThickness="1.5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="12,*" ColumnSpacing="8">
+                            <Border WidthRequest="10" HeightRequest="10" BackgroundColor="#27AE60" Stroke="White" StrokeThickness="1.5" VerticalOptions="Start" Margin="0,5,0,0">
+                                <Border.StrokeShape>
+                                    <Ellipse />
+                                </Border.StrokeShape>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Low Priority" FontSize="13.5" FontAttributes="Bold" TextColor="#232F3E" />
+                                <Label Text="Minor concern; the person appears safe and stable." FontSize="12.5" TextColor="#37475A" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="0" Grid.ColumnSpan="2" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="Low Priority. Minor concern; the person appears safe and stable." Clicked="OnLowPriorityClicked" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="MediumSeverityCard" Padding="12" BackgroundColor="White" Stroke="#D5D9D9" StrokeThickness="1.5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="12,*" ColumnSpacing="8">
+                            <Border WidthRequest="10" HeightRequest="10" BackgroundColor="#E67E22" Stroke="White" StrokeThickness="1.5" VerticalOptions="Start" Margin="0,5,0,0">
+                                <Border.StrokeShape>
+                                    <Ellipse />
+                                </Border.StrokeShape>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Medium Priority" FontSize="13.5" FontAttributes="Bold" TextColor="#232F3E" />
+                                <Label Text="Needs prompt attention, but there is no immediate life threat." FontSize="12.5" TextColor="#37475A" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="0" Grid.ColumnSpan="2" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="Medium Priority. Needs prompt attention, but there is no immediate life threat." Clicked="OnMediumPriorityClicked" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="HighSeverityCard" Padding="12" BackgroundColor="#FF9900" Stroke="#232F3E" StrokeThickness="1.5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="12,*" ColumnSpacing="8">
+                            <Border WidthRequest="10" HeightRequest="10" BackgroundColor="#D32F2F" Stroke="White" StrokeThickness="1.5" VerticalOptions="Start" Margin="0,5,0,0">
+                                <Border.StrokeShape>
+                                    <Ellipse />
+                                </Border.StrokeShape>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="High Priority / Urgent" FontSize="13.5" FontAttributes="Bold" TextColor="#232F3E" />
+                                <Label Text="Severe, rapidly worsening, or potentially life-threatening situation." FontSize="12.5" TextColor="#37475A" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="0" Grid.ColumnSpan="2" Text="" Padding="0" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" AutomationProperties.Name="High Priority or Urgent. Severe, rapidly worsening, or potentially life-threatening situation." Clicked="OnHighPriorityClicked" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Type of help -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="What kind of help is needed?" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button x:Name="MedicalTypeButton" Grid.Row="0" Grid.Column="0" Text="Medical emergency" MinimumHeightRequest="48" Padding="10" BackgroundColor="#FF9900" BorderColor="#232F3E" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" FontAttributes="Bold" Clicked="OnMedicalTypeClicked" />
+                        <Button x:Name="SecurityTypeButton" Grid.Row="0" Grid.Column="1" Text="Security concern" MinimumHeightRequest="48" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" FontAttributes="Bold" Clicked="OnSecurityTypeClicked" />
+                        <Button x:Name="AccidentTypeButton" Grid.Row="1" Grid.Column="0" Text="Accident" MinimumHeightRequest="48" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" FontAttributes="Bold" Clicked="OnAccidentTypeClicked" />
+                        <Button x:Name="OtherTypeButton" Grid.Row="1" Grid.Column="1" Text="Other" MinimumHeightRequest="48" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" FontAttributes="Bold" Clicked="OnOtherTypeClicked" />
+                    </Grid>
+                    <Label Text="For Other, briefly explain the situation in the details field below." FontSize="12" TextColor="#565959" />
+                </VerticalStackLayout>
+
+                <!-- Location -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Where is it?" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button x:Name="MainBuildingButton" Grid.Row="0" Grid.Column="0" Text="Main / STI Academic Building" MinimumHeightRequest="52" Padding="10" BackgroundColor="#FF9900" BorderColor="#232F3E" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="12.5" FontAttributes="Bold" Clicked="OnMainBuildingClicked" />
+                        <Button x:Name="GymnasiumButton" Grid.Row="0" Grid.Column="1" Text="Gymnasium" MinimumHeightRequest="52" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="12.5" FontAttributes="Bold" Clicked="OnGymnasiumClicked" />
+                        <Button x:Name="ParkingAreaButton" Grid.Row="1" Grid.Column="0" Text="Parking Area" MinimumHeightRequest="52" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="12.5" FontAttributes="Bold" Clicked="OnParkingAreaClicked" />
+                        <Button x:Name="OtherLocationButton" Grid.Row="1" Grid.Column="1" Text="Other / Not sure" MinimumHeightRequest="52" Padding="10" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="12.5" FontAttributes="Bold" Clicked="OnOtherLocationClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Shown for the Main / STI Academic Building -->
+                <VerticalStackLayout x:Name="FloorFieldGroup" Spacing="8">
+                    <Label Text="Floor" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button x:Name="GroundFloorButton" Grid.Row="0" Grid.Column="0" Text="Ground Floor" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" Clicked="OnGroundFloorClicked" />
+                        <Button x:Name="MezzanineFloorButton" Grid.Row="0" Grid.Column="1" Text="Mezzanine Floor" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" Clicked="OnMezzanineFloorClicked" />
+                        <Button x:Name="SecondFloorButton" Grid.Row="1" Grid.Column="0" Text="2nd Floor" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" Clicked="OnSecondFloorClicked" />
+                        <Button x:Name="ThirdFloorButton" Grid.Row="1" Grid.Column="1" Text="3rd Floor" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" Clicked="OnThirdFloorClicked" />
+                        <Button x:Name="FourthFloorButton" Grid.Row="2" Grid.Column="0" Text="4th Floor" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="13" Clicked="OnFourthFloorClicked" />
+                        <Button x:Name="FifthFloorButton" Grid.Row="2" Grid.Column="1" Text="5th Floor / Old Penthouse" MinimumHeightRequest="44" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1.5" CornerRadius="10" TextColor="#232F3E" FontSize="12.5" Clicked="OnFifthFloorClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Room / area" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Entry x:Name="RoomEntry" Placeholder="e.g. Room 204" BackgroundColor="White" TextColor="#232F3E" PlaceholderColor="#565959" HeightRequest="48" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Brief details (optional)" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Editor x:Name="DetailsEditor" Placeholder="What happened? Is anyone hurt?" BackgroundColor="White" TextColor="#232F3E" PlaceholderColor="#565959" HeightRequest="110" AutoSize="Disabled" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Optional photo attachment" FontSize="15" FontAttributes="Bold" TextColor="#232F3E" />
+                    <Border Padding="12" BackgroundColor="White" Stroke="#D5D9D9" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="10">
+                            <Label x:Name="PhotoStatusLabel" Text="No photo attached. Do not delay getting help to take a photo." FontSize="12.5" TextColor="#565959" />
+                            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                                <Button Text="Take photo" Margin="0,0,8,8" Padding="12,8" MinimumHeightRequest="40" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1" CornerRadius="8" TextColor="#232F3E" FontSize="13" Clicked="OnTakePhotoClicked" />
+                                <Button Text="Attach photo" Margin="0,0,8,8" Padding="12,8" MinimumHeightRequest="40" BackgroundColor="White" BorderColor="#D5D9D9" BorderWidth="1" CornerRadius="8" TextColor="#232F3E" FontSize="13" Clicked="OnAttachPhotoClicked" />
+                                <Button x:Name="RemovePhotoButton" Text="Remove" IsVisible="False" Margin="0,0,0,8" Padding="12,8" MinimumHeightRequest="40" BackgroundColor="#FCE8E6" BorderColor="#D32F2F" BorderWidth="1" CornerRadius="8" TextColor="#B71C1C" FontSize="13" Clicked="OnRemovePhotoClicked" />
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10" Margin="0,6,0,0">
+                    <Button Text="Send campus alert" HeightRequest="48" BackgroundColor="#232F3E" TextColor="White" CornerRadius="8" FontSize="15" FontAttributes="Bold" Clicked="OnSendAlertClicked" />
+                    <Button Text="Cancel" HeightRequest="44" BackgroundColor="Transparent" TextColor="#232F3E" BorderColor="#D5D9D9" BorderWidth="1" CornerRadius="8" FontSize="14" Clicked="OnCancelClicked" />
+                    <Label Text="Camera/photo attachments are optional and should never delay getting help. Avoid photographing an injured person." FontSize="11.5" TextColor="#565959" HorizontalTextAlignment="Center" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Local sample confirmation; no server or API is contacted. -->
+        <Grid Grid.RowSpan="3" x:Name="SuccessOverlay" IsVisible="False" Padding="18" BackgroundColor="#99000000">
+            <Border VerticalOptions="Center" BackgroundColor="White" Stroke="#D5D9D9" StrokeThickness="1" Padding="22">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#232F3E" Offset="0,14" Radius="36" Opacity="0.28" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Border WidthRequest="52" HeightRequest="52" BackgroundColor="#E8F8F0" Stroke="#2ECC71" StrokeThickness="2" HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <Ellipse />
+                        </Border.StrokeShape>
+                        <Path WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" Data="M4,12 L9,17 L20,6" Stroke="#1E7E34" StrokeThickness="2.6" StrokeLineCap="Round" StrokeLineJoin="Round" />
+                    </Border>
+                    <Label Text="Alert submitted" FontSize="20" FontAttributes="Bold" TextColor="#232F3E" HorizontalTextAlignment="Center" />
+                    <Label Text="Your report has been recorded in this prototype. In a real deployment, the school team would be notified." FontSize="13.5" TextColor="#565959" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ReferenceNumberLabel" Text="Reference number: CC-8266" FontSize="13" FontAttributes="Bold" TextColor="#37475A" HorizontalTextAlignment="Center" />
+                    <Button Text="View report status" HeightRequest="45" BackgroundColor="#232F3E" TextColor="White" CornerRadius="8" Clicked="OnViewReportStatusClicked" />
+                    <Button Text="Back to home" HeightRequest="44" BackgroundColor="Transparent" TextColor="#232F3E" BorderColor="#D5D9D9" BorderWidth="1" CornerRadius="8" Clicked="OnBackToHomeFromSuccessClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

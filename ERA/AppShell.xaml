@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ERA"
+    x:Class="ERA.AppShell"
+    FlyoutBehavior="Disabled">
+
+        <!-- Sign-in screen, shown first -->
+        <ShellContent 
+            Route="splash"
+            ContentTemplate="{DataTemplate local:SplashAnimationPage}" />
+        <ShellContent
+            Route="login"
+            ContentTemplate="{DataTemplate local:LoginPage}"
+            Shell.NavBarIsVisible="False" />
+
+        <!-- Student's bottom tab bar -->
+        <TabBar Route="studentTabs">
+            <ShellContent
+            Title="Home"
+            Route="home"
+            ContentTemplate="{DataTemplate local:HomePage}" />
+
+            <ShellContent
+            Title="First aid"
+            Route="firstaid"
+            ContentTemplate="{DataTemplate local:FirstAidPage}" />
+
+            <ShellContent
+            Title="Reports"
+            Route="reports"
+            ContentTemplate="{DataTemplate local:MyReportsPage}" />
+
+            <ShellContent
+            Title="Contacts"
+            Route="contacts"
+            ContentTemplate="{DataTemplate local:ContactsPage}" />
+        </TabBar>
+</Shell>

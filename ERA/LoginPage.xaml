@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ERA"
+             x:Class="ERA.LoginPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#EAEDED">
+
+    <Grid RowDefinitions="4,*" BackgroundColor="{StaticResource PageBackground}">
+        <BoxView Grid.Row="0" BackgroundColor="{StaticResource BrandOrange}" />
+
+        <ScrollView x:Name="LoginViewport" Grid.Row="1" HorizontalOptions="Fill">
+            <Grid
+                Padding="20,24"
+                MinimumHeightRequest="{Binding Source={x:Reference LoginViewport}, Path=Height}"
+                RowDefinitions="*,Auto,*">
+                <VerticalStackLayout
+                    Grid.Row="1"
+                    MaximumWidthRequest="420"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="0">
+                    <Border
+                    Padding="0"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource BrandDark}" Offset="0,6" Radius="18" Opacity="0.14" />
+                        </Border.Shadow>
+
+                        <Grid RowDefinitions="5,*">
+                            <BoxView Grid.Row="0" BackgroundColor="{StaticResource BrandOrange}" />
+                            <VerticalStackLayout Grid.Row="1" Padding="24,22,24,24" Spacing="0">
+                                <Image
+                                Source="era_logo.png"
+                                BackgroundColor="{StaticResource PageBackground}"
+                                Aspect="AspectFit"
+                                HeightRequest="150"
+                                HorizontalOptions="Center"
+                                AutomationProperties.Name="Emergency Assistant logo" />
+                                <Label
+                                Text="Emergency Assistant"
+                                Margin="0,12,0,2"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                HorizontalTextAlignment="Center"
+                                TextColor="{StaticResource BrandDark}" />
+                                <Label
+                                Text="Student sign-in"
+                                Margin="0,0,0,22"
+                                FontSize="13"
+                                HorizontalTextAlignment="Center"
+                                TextColor="{StaticResource MutedText}" />
+
+                                <Label
+                                Text="Student Email"
+                                Margin="0,0,0,6"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource BrandDark}" />   
+                                <Border
+                                Margin="0,0,0,14"
+                                Padding="0"
+                                BackgroundColor="#F7F8F8"
+                                Stroke="{StaticResource CardBorder}"
+                                StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Entry
+                                    x:Name="EmailEntry"
+                                    Placeholder="Email"
+                                    PlaceholderColor="{StaticResource MutedText}"
+                                    TextColor="{StaticResource BrandDark}"
+                                    BackgroundColor="Transparent"
+                                    FontSize="16"
+                                    HeightRequest="48"
+                                    Margin="12,0"
+                                    ReturnType="Next"
+                                    Completed="OnStudentIdCompleted"
+                                    AutomationProperties.Name="Student ID" />
+                                </Border>
+
+                                <Label
+                                Text="Password"
+                                Margin="0,0,0,6"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource BrandDark}" />
+                                <Border
+                                Margin="0,0,0,18"
+                                Padding="0"
+                                BackgroundColor="#F7F8F8"
+                                Stroke="{StaticResource CardBorder}"
+                                StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Entry
+                                    x:Name="PasswordEntry"
+                                    Placeholder="Password"
+                                    PlaceholderColor="{StaticResource MutedText}"
+                                    TextColor="{StaticResource BrandDark}"
+                                    BackgroundColor="Transparent"
+                                    FontSize="16"
+                                    IsPassword="True"
+                                    HeightRequest="48"
+                                    Margin="12,0"
+                                    ReturnType="Go"
+                                    Completed="OnStudentPasswordCompleted"
+                                    AutomationProperties.Name="Password" />
+                                </Border>
+
+                                <Button
+                                Text="Login"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                MinimumHeightRequest="48"
+                                BorderWidth="0"
+                                FontSize="17"
+                                AutomationProperties.Name="Student login"
+                                Clicked="OnLoginButtonClicked" />
+
+                                <Button
+                                Text="Admin Login"
+                                HeightRequest="44"
+                                MinimumHeightRequest="44"
+                                Margin="0,8,0,0"
+                                Padding="12,4"
+                                CornerRadius="8"
+                                BackgroundColor="Transparent"
+                                BorderColor="Transparent"
+                                BorderWidth="0"
+                                TextColor="{StaticResource BrandSlate}"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                AutomationProperties.Name="Open the local staff sign-in"
+                                Clicked="OnAdminLoginLinkClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <Grid
+            x:Name="AdminPopupOverlay"
+            Grid.RowSpan="2"
+            IsVisible="False"
+            Padding="20"
+            BackgroundColor="#80000000">
+            <ScrollView VerticalOptions="Center" HorizontalOptions="Fill">
+                <VerticalStackLayout MaximumWidthRequest="420" HorizontalOptions="Center" Spacing="0">
+                    <Border
+                        Padding="0"
+                        HorizontalOptions="Fill"
+                        BackgroundColor="{StaticResource White}"
+                        Stroke="{StaticResource CardBorder}"
+                        StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource BrandDark}" Offset="0,8" Radius="22" Opacity="0.20" />
+                        </Border.Shadow>
+
+                        <Grid RowDefinitions="5,*">
+                            <BoxView Grid.Row="0" BackgroundColor="{StaticResource BrandOrange}" />
+                            <VerticalStackLayout Grid.Row="1" Padding="22,18,22,22" Spacing="0">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,0,14">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="Staff Portal" FontSize="21" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                        <Label Text="Local prototype staff sign-in" FontSize="12.5" TextColor="{StaticResource MutedText}" />
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="×"
+                                        WidthRequest="44"
+                                        MinimumWidthRequest="44"
+                                        HeightRequest="44"
+                                        MinimumHeightRequest="44"
+                                        Padding="0"
+                                        CornerRadius="8"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="Transparent"
+                                        BorderWidth="0"
+                                        TextColor="{StaticResource BrandDark}"
+                                        FontSize="21"
+                                        AutomationProperties.Name="Close staff sign-in"
+                                        Clicked="OnCloseAdminPopupClicked" />
+                                </Grid>
+
+                                <Label Text="Staff ID" Margin="0,0,0,6" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                <Border Margin="0,0,0,13" Padding="0" BackgroundColor="#F7F8F8" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Entry
+                                        x:Name="AdminUsernameEntry"
+                                        Placeholder="Staff ID"
+                                        PlaceholderColor="{StaticResource MutedText}"
+                                        TextColor="{StaticResource BrandDark}"
+                                        BackgroundColor="Transparent"
+                                        FontSize="16"
+                                        HeightRequest="48"
+                                        Margin="12,0"
+                                        ReturnType="Next"
+                                        Completed="OnAdminIdCompleted"
+                                        AutomationProperties.Name="Staff ID" />
+                                </Border>
+
+                                <Label Text="Password" Margin="0,0,0,6" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                <Border Margin="0,0,0,12" Padding="0" BackgroundColor="#F7F8F8" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Entry
+                                        x:Name="AdminPasswordEntry"
+                                        Placeholder="Password"
+                                        PlaceholderColor="{StaticResource MutedText}"
+                                        TextColor="{StaticResource BrandDark}"
+                                        BackgroundColor="Transparent"
+                                        FontSize="16"
+                                        IsPassword="True"
+                                        HeightRequest="48"
+                                        Margin="12,0"
+                                        ReturnType="Go"
+                                        Completed="OnAdminPasswordCompleted"
+                                        AutomationProperties.Name="Password" />
+                                </Border>
+
+                                <Border
+                                    x:Name="AdminAuthErrorBox"
+                                    IsVisible="False"
+                                    Margin="0,0,0,12"
+                                    Padding="12,10"
+                                    BackgroundColor="#FFF5F5"
+                                    Stroke="#B3261E"
+                                    StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Label
+                                        Text="Staff ID or password did not match the local prototype account list."
+                                        FontSize="12"
+                                        TextColor="#7F1D1D" />
+                                </Border>
+
+                                <Button
+                                    Text="Open prototype staff portal"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    MinimumHeightRequest="48"
+                                    Margin="0,0,0,14"
+                                    BorderWidth="0"
+                                    FontSize="14"
+                                    AutomationProperties.Name="Open prototype staff portal"
+                                    Clicked="OnAdminSubmitClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

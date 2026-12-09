@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ERA"
+             x:Class="ERA.StaffDashboardPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#EAEDED">
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="IncidentCardTemplate">
+            <Grid Margin="0,0,0,14" ColumnDefinitions="4,*">
+                <BoxView Grid.Column="0" BackgroundColor="{StaticResource BrandOrange}" />
+                <Border
+                    Grid.Column="1"
+                    Padding="0"
+                    BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource BrandDark}" Offset="0,2" Radius="10" Opacity="0.08" />
+                    </Border.Shadow>
+                    <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="{Binding Title}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
+                                    <Border Margin="0,0,6,3" Padding="7,4" BackgroundColor="{StaticResource PageBackground}" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6" />
+                                        </Border.StrokeShape>
+                                        <Label Text="{Binding Id}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource BrandSlate}" />
+                                    </Border>
+                                    <Border Margin="0,0,6,3" Padding="7,4" BackgroundColor="{StaticResource White}" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6" />
+                                        </Border.StrokeShape>
+                                        <Label Text="{Binding Category}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource BrandSlate}" />
+                                    </Border>
+                                    <Border Margin="0,0,6,3" Padding="7,4" BackgroundColor="{StaticResource PageBackground}" Stroke="{StaticResource CardBorder}" StrokeThickness="1" IsVisible="{Binding HasPhoto}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6" />
+                                        </Border.StrokeShape>
+                                        <Label Text="Photo attached" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource BrandSlate}" />
+                                    </Border>
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" Padding="8,6" BackgroundColor="{Binding StatusColor}" Stroke="{Binding StatusBrush}" StrokeThickness="1" VerticalOptions="Start">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="7" />
+                                </Border.StrokeShape>
+                                <Label Text="{Binding Status}" FontSize="11" FontAttributes="Bold" TextColor="{Binding StatusTextColor}" HorizontalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+
+                        <Label Grid.Row="1" Margin="0,4,0,0" Text="{Binding StudentName}" FontSize="13.5" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                        <Label Grid.Row="2" Text="{Binding StudentId, StringFormat='Student ID: {0}'}" FontSize="12" TextColor="{StaticResource MutedText}" />
+                        <VerticalStackLayout Grid.Row="3" Margin="0,3,0,0" Spacing="2">
+                            <Label Text="{Binding Building}" FontSize="12.5" FontAttributes="Bold" TextColor="{StaticResource BrandSlate}" />
+                            <Label Text="{Binding Room}" IsVisible="{Binding HasRoom}" FontSize="12" TextColor="{StaticResource MutedText}" />
+                            <Label Text="{Binding TimeText}" FontSize="12" TextColor="{StaticResource MutedText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="4" Margin="0,4,0,0" Spacing="3">
+                            <Label Text="{Binding Priority}" FontSize="12.5" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                            <Label Text="{Binding Details}" FontSize="12.5" TextColor="{StaticResource MutedText}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                        <Grid Grid.Row="5" Margin="0,8,0,0" Padding="0,10,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label Text="Assigned responder" FontSize="10.5" TextColor="{StaticResource MutedText}" />
+                                <Label Text="{Binding AssignedResponder}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource BrandSlate}" />
+                            </VerticalStackLayout>
+                            <FlexLayout Grid.Column="1" Wrap="Wrap" Direction="Row" JustifyContent="End" AlignItems="Center">
+                                <Button
+                                    Text="Acknowledge Receipt"
+                                    IsVisible="{Binding CanAcknowledge}"
+                                    HeightRequest="44"
+                                    MinimumHeightRequest="44"
+                                    Margin="0,3,7,3"
+                                    Padding="12,4"
+                                    CornerRadius="8"
+                                    BackgroundColor="{StaticResource White}"
+                                    BorderColor="{StaticResource BrandSlate}"
+                                    BorderWidth="1"
+                                    TextColor="{StaticResource BrandDark}"
+                                    FontSize="12.5"
+                                    FontAttributes="Bold"
+                                    AutomationProperties.Name="Acknowledge receipt of this incident"
+                                    Clicked="OnAcknowledgeClicked" />
+                                <Button
+                                    Text="Open &amp; Manage Incident"
+                                    HeightRequest="48"
+                                    MinimumHeightRequest="48"
+                                    Margin="0,3,0,3"
+                                    Padding="12,4"
+                                    CornerRadius="10"
+                                    BackgroundColor="{StaticResource BrandOrange}"
+                                    BorderColor="{StaticResource BrandOrange}"
+                                    BorderWidth="1"
+                                    TextColor="{StaticResource BrandDark}"
+                                    FontSize="12.5"
+                                    FontAttributes="Bold"
+                                    AutomationProperties.Name="Open and manage this incident"
+                                    Clicked="OnManageIncidentClicked" />
+                            </FlexLayout>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="58,3,*" BackgroundColor="{StaticResource PageBackground}">
+        <!-- App shell header, matching the prototype's staff header -->
+        <Grid Grid.Row="0" Padding="16,0" ColumnDefinitions="Auto,*" ColumnSpacing="12" BackgroundColor="{StaticResource BrandDark}">
+            <Border Grid.Column="0" Padding="8,4" BackgroundColor="{StaticResource White}" Stroke="{StaticResource White}" StrokeThickness="0" VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="7" />
+                </Border.StrokeShape>
+                <Image Source="era_logo.png" WidthRequest="58" HeightRequest="22" Aspect="AspectFit" AutomationProperties.Name="Emergency Assistant logo" />
+            </Border>
+            <Label Grid.Column="1" Text="Emergency Assistant • Staff Portal" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource White}" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" />
+        </Grid>
+        <BoxView Grid.Row="1" HeightRequest="3" BackgroundColor="{StaticResource BrandOrange}" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout MaximumWidthRequest="1120" HorizontalOptions="Center" Padding="20,18,20,24" Spacing="15">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                        <Label x:Name="PortalEyebrowLabel" Text="PROTOTYPE STAFF PORTAL" FontSize="11" FontAttributes="Bold" CharacterSpacing="0.6" TextColor="{StaticResource BrandSlate}" />
+                        <Label x:Name="PortalHeadingLabel" Text="Emergency Alert Dashboard" Style="{StaticResource PageTitleStyle}" />
+                        <Border Margin="0,2,0,0" Padding="10,6" HorizontalOptions="Start" BackgroundColor="{StaticResource BrandDark}" Stroke="{StaticResource BrandSlate}" StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="999" />
+                            </Border.StrokeShape>
+                            <Label x:Name="StaffSessionLabel" Text="Prototype session: Nurse Maria Santos, RN (School Nurse)" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource White}" LineBreakMode="WordWrap" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <Button
+                        Grid.Column="1"
+                        Text="Logout"
+                        WidthRequest="82"
+                        MinimumWidthRequest="82"
+                        HeightRequest="44"
+                        MinimumHeightRequest="44"
+                        Padding="10,0"
+                        CornerRadius="8"
+                        BackgroundColor="{StaticResource BrandDark}"
+                        BorderColor="{StaticResource BrandDark}"
+                        BorderWidth="1"
+                        TextColor="{StaticResource White}"
+                        FontSize="12.5"
+                        FontAttributes="Bold"
+                        VerticalOptions="Start"
+                        AutomationProperties.Name="Logout from prototype staff portal"
+                        Clicked="OnLogoutClicked" />
+                </Grid>
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" HeightRequest="54">
+                    <HorizontalStackLayout x:Name="PortalTabsHost" Spacing="8" VerticalOptions="Center" />
+                </ScrollView>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource CardBorder}" />
+                <ContentView x:Name="PortalContentHost" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Native incident-management modal -->
+        <Grid x:Name="IncidentOverlay" Grid.RowSpan="3" IsVisible="False" Padding="12" BackgroundColor="#99000000">
+            <Border MaximumWidthRequest="720" MaximumHeightRequest="760" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="{StaticResource White}" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource BrandDark}" Offset="0,12" Radius="28" Opacity="0.24" />
+                </Border.Shadow>
+                <Grid RowDefinitions="4,Auto,*,Auto">
+                    <BoxView Grid.Row="0" HeightRequest="4" BackgroundColor="{StaticResource BrandOrange}" />
+                    <Grid Grid.Row="1" Padding="18,14,12,8" ColumnDefinitions="*,Auto" ColumnSpacing="8" BackgroundColor="{StaticResource BrandDark}">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="INCIDENT MANAGEMENT" FontSize="10.5" FontAttributes="Bold" CharacterSpacing="0.6" TextColor="{StaticResource BrandOrange}" />
+                            <Label x:Name="IncidentOverlayTitle" Text="Incident details" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource White}" />
+                            <Label x:Name="IncidentOverlayReference" FontSize="12" TextColor="{StaticResource White}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Close" HeightRequest="44" MinimumHeightRequest="44" Padding="9,4" BackgroundColor="Transparent" BorderColor="Transparent" BorderWidth="0" TextColor="{StaticResource White}" FontSize="13" FontAttributes="Bold" Clicked="OnCloseIncidentClicked" />
+                    </Grid>
+                    <ScrollView Grid.Row="2" Margin="16,12">
+                        <VerticalStackLayout Spacing="12">
+                            <Border Padding="12" BackgroundColor="{StaticResource PageBackground}" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label x:Name="IncidentStudentLabel" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                    <Label x:Name="IncidentLocationLabel" FontSize="12.5" TextColor="{StaticResource BrandSlate}" />
+                                    <Label x:Name="IncidentPriorityLabel" FontSize="12.5" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
+                                    <Label x:Name="IncidentDetailsLabel" FontSize="12.5" TextColor="{StaticResource MutedText}" />
+                                    <Label x:Name="IncidentAssignedLabel" FontSize="12" TextColor="{StaticResource BrandSlate}" />
+                                    <Label x:Name="IncidentStudentProfileLabel" FontSize="12" TextColor="{StaticResource BrandSlate}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <ContentView x:Name="IncidentManagementHost" />
+                            <ContentView x:Name="IncidentRoleContentHost" />
+                            <VerticalStackLayout x:Name="IncidentTimelineHost" Spacing="8" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                    <Button Grid.Row="3" Margin="16,6,16,14" Text="Done" HeightRequest="46" MinimumHeightRequest="46" CornerRadius="8" BackgroundColor="{StaticResource BrandDark}" TextColor="{StaticResource White}" FontSize="13.5" FontAttributes="Bold" Clicked="OnCloseIncidentClicked" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Full-size attachment viewer -->
+        <Grid x:Name="PhotoOverlay" Grid.RowSpan="3" IsVisible="False" Padding="16" BackgroundColor="#CC000000">
+            <Border MaximumWidthRequest="700" MaximumHeightRequest="760" HorizontalOptions="Center" VerticalOptions="Center" Padding="12" BackgroundColor="{StaticResource White}" Stroke="{StaticResource CardBorder}" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Attached Incident Photo" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" VerticalTextAlignment="Center" />
+                        <Button Grid.Column="1" Text="Close" HeightRequest="42" MinimumHeightRequest="42" BackgroundColor="Transparent" BorderColor="Transparent" TextColor="{StaticResource BrandSlate}" Clicked="OnClosePhotoClicked" />
+                    </Grid>
+                    <Image x:Name="IncidentPhotoImage" Grid.Row="1" Aspect="AspectFit" />
+                    <Label x:Name="IncidentPhotoCaption" Grid.Row="2" FontSize="12" TextColor="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border x:Name="PortalToast" Grid.Row="0" Grid.RowSpan="3" Grid.ColumnSpan="1" IsVisible="False" Margin="14,8" Padding="12,9" HorizontalOptions="End" VerticalOptions="Start" BackgroundColor="{StaticResource BrandDark}" Stroke="{StaticResource BrandOrange}" StrokeThickness="3" ZIndex="20">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="9" />
+            </Border.StrokeShape>
+            <Label x:Name="PortalToastLabel" Text="Saved" FontSize="12.5" FontAttributes="Bold" TextColor="{StaticResource White}" />
+        </Border>
+    </Grid>
+</ContentPage>

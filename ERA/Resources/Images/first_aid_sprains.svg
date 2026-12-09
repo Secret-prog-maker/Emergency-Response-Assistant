@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210">
+          <rect width="620" height="210" rx="18" fill="#F7F8F8"/>
+          <circle cx="112" cy="105" r="70" fill="#FFF4E5"/>
+          <path d="M80 60v45c0 12 7 20 19 23l28 7c10 2 15 12 12 21l-4 10H86c-18 0-30-12-30-29V60z" fill="#FFFFFF" stroke="#232F3E" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="91" y="103" width="53" height="29" rx="7" fill="#BFDBFE" stroke="#232F3E" stroke-width="3" transform="rotate(12 117 117)"/>
+          <path d="M109 108v17m9-17v17m9-15v15" stroke="#3B82F6" stroke-width="3"/>
+          <text x="220" y="90" fill="#232F3E" font-family="Arial,sans-serif" font-size="27" font-weight="700">PROTECT • REST • COOL</text>
+          <text x="220" y="126" fill="#37475A" font-family="Arial,sans-serif" font-size="17">Use a wrapped cold pack briefly.</text>
+          <text x="220" y="158" fill="#565959" font-family="Arial,sans-serif" font-size="14">Ask a school adult or nurse to assess.</text>
+        </svg>
