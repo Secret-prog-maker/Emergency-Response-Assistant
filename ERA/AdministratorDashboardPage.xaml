@@ -178,33 +178,6 @@
                         AutomationProperties.Name="Logout from prototype staff portal"
                         Clicked="OnLogoutClicked" />
                 </Grid>
-
-                <Border x:Name="AdminConsoleBanner" IsVisible="False" Padding="14,12" BackgroundColor="{StaticResource BrandDark}" Stroke="{StaticResource BrandDark}" StrokeThickness="1">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="13" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="{StaticResource BrandDark}" Offset="0,2" Radius="8" Opacity="0.08" />
-                    </Border.Shadow>
-                    <Grid ColumnDefinitions="4,*,Auto" ColumnSpacing="11">
-                        <BoxView Grid.Column="0" BackgroundColor="{StaticResource BrandOrange}" VerticalOptions="Fill" />
-                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                            <Label Text="ADMINISTRATOR WORKSPACE" FontSize="9.5" FontAttributes="Bold" CharacterSpacing="0.7" TextColor="{StaticResource BrandOrange}" />
-                            <Label Text="Campus control center" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource White}" />
-                            <Label Text="Review alerts, school services, and campus records." FontSize="10.5" TextColor="{StaticResource White}" />
-                        </VerticalStackLayout>
-                        <Border Grid.Column="2" Padding="8,6" VerticalOptions="Center" BackgroundColor="{StaticResource BrandSlate}" Stroke="{StaticResource BrandOrange}" StrokeThickness="1">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8" />
-                            </Border.StrokeShape>
-                            <VerticalStackLayout Spacing="1">
-                                <Label Text="LOCAL" FontSize="9" FontAttributes="Bold" TextColor="{StaticResource BrandOrange}" HorizontalTextAlignment="Center" />
-                                <Label Text="PROTOTYPE" FontSize="9" FontAttributes="Bold" TextColor="{StaticResource White}" HorizontalTextAlignment="Center" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </Grid>
-                </Border>
-
                 <Grid x:Name="PortalWorkspaceGrid" RowDefinitions="Auto">
                     <ContentView x:Name="PortalContentHost" Grid.Row="0" />
                 </Grid>
@@ -230,12 +203,6 @@
                         <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
                             <VerticalStackLayout x:Name="PortalAdminTabsHost" Spacing="5" />
                         </ScrollView>
-                        <Border Grid.Row="2" Padding="10,8" BackgroundColor="{StaticResource BrandSlate}" Stroke="{StaticResource BrandOrange}" StrokeThickness="1">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="9" />
-                            </Border.StrokeShape>
-                            <Label Text="LOCAL PROTOTYPE • DATA STAYS ON THIS DEVICE" FontSize="9.5" FontAttributes="Bold" TextColor="{StaticResource White}" />
-                        </Border>
                     </Grid>
                 </Border>
                 <BoxView Grid.Column="1" BackgroundColor="Transparent">

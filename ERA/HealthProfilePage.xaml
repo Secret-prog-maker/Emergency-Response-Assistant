@@ -15,19 +15,15 @@
 
         <ScrollView Grid.Row="2">
             <VerticalStackLayout Padding="20,22,20,32" Spacing="14">
-                <Border Padding="14" BackgroundColor="#FFF4E5" Stroke="#F3A847">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
-                    <Label FontSize="12.5" TextColor="#232F3E"
-                           Text="Everything here is optional. Only share what you are comfortable with. It is shown only to the school nurse, to help them respond faster in an emergency." />
-                </Border>
-
                 <Label Text="Full name" FontAttributes="Bold" TextColor="#232F3E" />
                 <Entry x:Name="FullNameEntry" Placeholder="e.g. Franzen Mae Lagustan" BackgroundColor="White" TextColor="#232F3E" />
 
                 <Label Text="Blood type" FontAttributes="Bold" TextColor="#232F3E" />
                 <Picker x:Name="BloodTypePicker" Title="Select (optional)" BackgroundColor="White" TextColor="#232F3E" />
+
+                <Label Text="Course or strand" />
+                <Picker x:Name="ProgramTypePicker" Title="Course or Strand" />
+                <Picker x:Name="ProgramPicker" Title="Choose your program" />
 
                 <Label Text="Allergies (food, medicine, insects)" FontAttributes="Bold" TextColor="#232F3E" />
                 <Editor x:Name="AllergiesEditor" Placeholder="e.g. Peanuts, penicillin. Write 'None' if none." HeightRequest="80" BackgroundColor="White" TextColor="#232F3E" />

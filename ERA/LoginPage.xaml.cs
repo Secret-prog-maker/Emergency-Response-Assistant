@@ -44,8 +44,16 @@ public partial class LoginPage : ContentPage
                 await DisplayAlertAsync("Wrong login", "Please use the staff login.", "OK");
                 return;
             }
+            string? block = await _fb.GetAccessBlockAsync();
+            if (block != null)
+            {
+                await DisplayAlertAsync("Account restricted", block, "OK");
+                return;
+            }
 
             PrototypeReportStore.SetCurrentStudent(_fb.StudentId, _fb.Name);
+            try { await _fb.SaveStudentRecordAsync(); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
             try
             {
                 await _fb.LoadStudentReportsAsync();

@@ -9,11 +9,32 @@ public partial class ContactsPage : ContentPage
 		InitializeComponent();
 	}
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
         ProfileAvatarButton.Text = GetInitials(PrototypeReportStore.ActiveStudentName);
+        FirebaseService.ContactsChanged -= RenderContacts;
+        FirebaseService.ContactsChanged += RenderContacts;
         RenderContacts();
+
+        try
+        {
+            if (FirebaseService.Instance != null)
+            {
+                await FirebaseService.Instance.LoadContactsAsync();
+                RenderContacts();
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        FirebaseService.ContactsChanged -= RenderContacts;
     }
 
     private void RenderContacts()
@@ -35,35 +56,12 @@ public partial class ContactsPage : ContentPage
             details.Children.Add(CreateLabel(contact.Phone, 12.5, Color.FromArgb("#232F3E"), FontAttributes.Bold));
             details.Children.Add(CreateLabel($"Availability: {contact.Availability}", 11.5, Color.FromArgb("#565959")));
 
-            var call = new Button
-            {
-                Text = "CALL",
-                WidthRequest = 76,
-                MinimumWidthRequest = 76,
-                HeightRequest = 44,
-                MinimumHeightRequest = 44,
-                Padding = new Thickness(8, 4),
-                CornerRadius = 8,
-                BackgroundColor = Color.FromArgb("#FF9900"),
-                BorderWidth = 0,
-                TextColor = Color.FromArgb("#232F3E"),
-                FontSize = 13,
-                FontAttributes = FontAttributes.Bold,
-                VerticalOptions = LayoutOptions.Center,
-                AutomationId = $"call-{contact.Id}",
-                CommandParameter = contact.Name
-            };
-            AutomationProperties.SetName(call, $"Call {contact.Name}, prototype only");
-            call.Clicked += OnCallContactClicked;
-
             var row = new Grid
             {
                 ColumnDefinitions = new ColumnDefinitionCollection { new(GridLength.Star), new(GridLength.Auto) },
                 ColumnSpacing = 12
             };
             row.Children.Add(details);
-            Grid.SetColumn(call, 1);
-            row.Children.Add(call);
 
             var card = new Border
             {
@@ -72,13 +70,6 @@ public partial class ContactsPage : ContentPage
                 Stroke = new SolidColorBrush(Color.FromArgb("#D5D9D9")),
                 StrokeThickness = 1,
                 StrokeShape = new RoundRectangle { CornerRadius = 12 },
-                Shadow = new Shadow
-                {
-                    Brush = Color.FromArgb("#232F3E"),
-                    Offset = new Point(0, 2),
-                    Radius = 10,
-                    Opacity = 0.08f
-                },
                 Content = row
             };
             contactsListHost.Children.Add(card);

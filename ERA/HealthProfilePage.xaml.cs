@@ -7,6 +7,13 @@ public partial class HealthProfilePage : ContentPage
         InitializeComponent();
         BloodTypePicker.ItemsSource = new List<string>
             { "Prefer not to say", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "Not sure" };
+        ProgramTypePicker.ItemsSource = new List<string> { "Course", "Strand" };
+        ProgramTypePicker.SelectedIndexChanged += (_, _) =>
+        {
+            ProgramPicker.ItemsSource = (ProgramTypePicker.SelectedItem as string) == "Course"
+                ? StaffPortalStore.StudentCourses.ToList()
+                : StaffPortalStore.StudentStrands.ToList();
+        };
     }
 
     protected override async void OnAppearing()
@@ -21,6 +28,9 @@ public partial class HealthProfilePage : ContentPage
             if (p == null) return;
             FullNameEntry.Text = string.IsNullOrWhiteSpace(p.FullName) ? fb.Name : p.FullName;
             BloodTypePicker.SelectedItem = string.IsNullOrEmpty(p.BloodType) ? null : p.BloodType;
+            ProgramTypePicker.SelectedItem = string.IsNullOrEmpty(p.ProgramType) ? null
+            : (p.ProgramType == "course" ? "Course" : "Strand");
+            ProgramPicker.SelectedItem = string.IsNullOrEmpty(p.Program) ? null : p.Program;
             AllergiesEditor.Text = p.Allergies;
             ConditionsEditor.Text = p.Conditions;
             MedicationsEntry.Text = p.Medications;
@@ -36,6 +46,11 @@ public partial class HealthProfilePage : ContentPage
         if (!ConsentCheck.IsChecked)
         {
             await DisplayAlertAsync("Consent needed", "Please tick the box to share this with the school nurse.", "OK");
+            if (ProgramPicker.SelectedItem is null)
+            {
+                await DisplayAlertAsync("Program needed", "Please choose your course or strand.", "OK");
+                return;
+            }
             return;
         }
         try
@@ -44,6 +59,8 @@ public partial class HealthProfilePage : ContentPage
             {
                 FullName = FullNameEntry.Text?.Trim() ?? "",
                 BloodType = BloodTypePicker.SelectedItem as string ?? "",
+                ProgramType = (ProgramTypePicker.SelectedItem as string) == "Course" ? "course" : "strand",
+                Program = ProgramPicker.SelectedItem as string ?? "",
                 Allergies = AllergiesEditor.Text?.Trim() ?? "",
                 Conditions = ConditionsEditor.Text?.Trim() ?? "",
                 Medications = MedicationsEntry.Text?.Trim() ?? "",

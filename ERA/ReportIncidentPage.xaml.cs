@@ -242,6 +242,22 @@ public partial class ReportIncidentPage : ContentPage
 
     private async void OnSendAlertClicked(object sender, EventArgs e)
     {
+        bool warnAfter = false;
+        try
+        {
+            var check = await _fb.CheckCanReportAsync(_selectedHelpType);
+            if (!check.Allowed)
+            {
+                await DisplayAlertAsync(check.Title, check.Message, "OK");
+                return;
+            }
+            warnAfter = check.WarnAfter;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
+
         var roomParts = new List<string>();
         if (_selectedBuilding == "Main / STI Academic Building" && !string.IsNullOrWhiteSpace(_selectedFloor))
         {
@@ -300,6 +316,10 @@ public partial class ReportIncidentPage : ContentPage
 
         ReferenceNumberLabel.Text = $"Reference number: {report.Id}";
         SuccessOverlay.IsVisible = true;
+        if (warnAfter)
+            await DisplayAlertAsync("Warning",
+                "You have sent 2 reports in the past hour. Further reports need a 5-minute wait, and more than 4 per hour will disable your account.",
+                "OK");
 
     }
 

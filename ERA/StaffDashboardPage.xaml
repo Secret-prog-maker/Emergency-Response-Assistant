@@ -120,7 +120,7 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="7" />
                 </Border.StrokeShape>
-                <Image Source="era_logo.png" WidthRequest="58" HeightRequest="22" Aspect="AspectFit" AutomationProperties.Name="Emergency Assistant logo" />
+                <Image Source="era_logo.png" WidthRequest="50" HeightRequest="45" Aspect="AspectFit" AutomationProperties.Name="Emergency Assistant logo" />
             </Border>
             <Label Grid.Column="1" Text="Emergency Assistant • Staff Portal" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource White}" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" />
         </Grid>

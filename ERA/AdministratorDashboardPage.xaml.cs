@@ -1,6 +1,7 @@
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Layouts;
 using System.Globalization;
+using static FirebaseService;
 
 namespace ERA;
 
@@ -79,6 +80,8 @@ public partial class AdministratorDashboardPage : ContentPage
     private StaffProfessorRecord? _activeProfessorProfile;
     private int _toastVersion;
     private bool _editingMedicalRecord;
+    private Dictionary<string, AccountStatus> _accountStatuses = new();
+    private List<(string Uid, string Email, string Role)> _staffUsers = new();
 
     public AdministratorDashboardPage()
     {
@@ -116,7 +119,6 @@ public partial class AdministratorDashboardPage : ContentPage
 
     private void ConfigureRoleWorkspace()
     {
-        AdminConsoleBanner.IsVisible = true;
         StaffPortalContentStack.Padding = new Thickness(16, 14, 16, 24);
         StaffPortalContentStack.Spacing = 12;
         AdminDrawerOverlay.IsVisible = false;
@@ -264,6 +266,8 @@ public partial class AdministratorDashboardPage : ContentPage
         AdminDrawerOverlay.IsVisible = false;
         BuildPortalTabs();
         RenderActiveTab();
+        if (tabKey == "directory") _ = RefreshAccountsAsync();
+        if (tabKey == "staff") _ = RefreshStaffUsersAsync();
     }
 
     private void OnAdminMenuClicked(object sender, EventArgs e)
@@ -497,8 +501,9 @@ public partial class AdministratorDashboardPage : ContentPage
         }
 
         List<string> responders = StaffDemoAccount.DemoAccounts
-            .Where(account => account.IsActive
-                && !(_staffAccount.Role == "School Nurse" && account.Role == "Campus Security"))
+.Where(account => account.IsActive
+    && account.Id.Contains('@')
+    && !(_staffAccount.Role == "School Nurse" && account.Role == "Campus Security"))
             .Select(account => account.Name)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
@@ -1397,18 +1402,22 @@ public partial class AdministratorDashboardPage : ContentPage
                 return;
             }
             string av = string.IsNullOrWhiteSpace(availability.Text) ? "Campus Hours" : availability.Text.Trim();
+            SchoolContactRecord saved;
             if (string.IsNullOrEmpty(_editingContactId))
             {
-                SchoolContactsStore.Contacts.Add(new SchoolContactRecord($"cnt-{DateTime.Now.Ticks}", name.Text.Trim(), subtitle.Text.Trim(), phone.Text.Trim(), av));
-                ShowToast("New emergency contact added for this prototype session.");
+                saved = new SchoolContactRecord($"cnt-{DateTime.Now.Ticks}", name.Text.Trim(), subtitle.Text.Trim(), phone.Text.Trim(), av);
+                SchoolContactsStore.Contacts.Add(saved);
+                ShowToast("New emergency contact added and shared with students.");
             }
             else
             {
+                saved = new SchoolContactRecord(_editingContactId, name.Text.Trim(), subtitle.Text.Trim(), phone.Text.Trim(), av);
                 int index = SchoolContactsStore.Contacts.FindIndex(contact => contact.Id == _editingContactId);
                 if (index >= 0)
-                    SchoolContactsStore.Contacts[index] = new SchoolContactRecord(_editingContactId, name.Text.Trim(), subtitle.Text.Trim(), phone.Text.Trim(), av);
+                    SchoolContactsStore.Contacts[index] = saved;
                 ShowToast("Emergency contact updated.");
             }
+            _ = FirebaseService.Instance?.SaveContactAsync(saved);
             _editingContactId = string.Empty;
             RenderActiveTab();
         };
@@ -1441,6 +1450,7 @@ public partial class AdministratorDashboardPage : ContentPage
                 {
                     bool confirm = await DisplayAlertAsync("Remove contact", $"Remove {contact.Name} from this prototype contact list?", "Remove", "Cancel");
                     if (!confirm) return;
+                    _ = FirebaseService.Instance?.DeleteContactAsync(contact.Id);
                     SchoolContactsStore.Contacts.Remove(contact);
                     RenderActiveTab();
                     ShowToast("Contact removed.");
@@ -1460,13 +1470,6 @@ public partial class AdministratorDashboardPage : ContentPage
     {
         var content = CreatePaneStack();
         content.Children.Add(CreateSectionHeading("Campus Directory", "Manage current student enrollment and professor employment records. Clinical and emergency-contact details are Nurse-only."));
-        var typeButtons = CreateWrappingButtonRow();
-        var studentType = CreateButton("Students", _directoryType == "student");
-        studentType.Clicked += (_, _) => { _directoryType = "student"; _editingDirectoryType = string.Empty; _editingDirectoryId = string.Empty; RenderActiveTab(); };
-        var professorType = CreateButton("Professors", _directoryType == "professor");
-        professorType.Clicked += (_, _) => { _directoryType = "professor"; _editingDirectoryType = string.Empty; _editingDirectoryId = string.Empty; RenderActiveTab(); };
-        AddWrappingButton(typeButtons, studentType); AddWrappingButton(typeButtons, professorType);
-        content.Children.Add(typeButtons);
         var statusButtons = CreateWrappingButtonRow();
         var currentButton = CreateButton("Current", _directoryStatus == "active");
         currentButton.Clicked += (_, _) => { _directoryStatus = "active"; _editingDirectoryType = string.Empty; _editingDirectoryId = string.Empty; RenderActiveTab(); };
@@ -1492,10 +1495,6 @@ public partial class AdministratorDashboardPage : ContentPage
             ColumnSpacing = 8
         };
         toolbar.Children.Add(search);
-        var add = CreateButton($"+ Add {(_directoryType == "student" ? "Student" : "Professor")}", primary: true);
-        add.IsVisible = _directoryStatus == "active";
-        add.Clicked += (_, _) => { _editingDirectoryType = _directoryType; _editingDirectoryId = string.Empty; RenderActiveTab(); };
-        Grid.SetColumn((BindableObject)add, 1); toolbar.Children.Add(add);
         content.Children.Add(toolbar);
         content.Children.Add(count);
         if (!string.IsNullOrEmpty(_editingDirectoryType))
@@ -1627,6 +1626,44 @@ public partial class AdministratorDashboardPage : ContentPage
         RenderActiveTab();
         ShowToast($"{(editing ? "Updated" : "Added")} {(student ? "student" : "professor")} {fullName}.");
     }
+    private async Task RefreshAccountsAsync()
+    {
+        try
+        {
+            if (FirebaseService.Instance == null) return;
+            _accountStatuses = await FirebaseService.Instance.LoadAccountStatusesAsync();
+            if (_activeTab == "directory") RenderActiveTab();
+        }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+    }
+
+    private async Task SetAccountAsync(string studentId, string studentName, string state,
+        string reason, int minutes, int strikes, string toast)
+    {
+        try
+        {
+            await FirebaseService.Instance!.SetAccountStatusAsync(
+                studentId, studentName, state, reason, minutes, strikes, _staffAccount.Name);
+            await RefreshAccountsAsync();
+            ShowToast(toast);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+            ShowToast("Could not update the account.");
+        }
+    }
+
+    private string AccountStateText(string studentId)
+    {
+        if (!_accountStatuses.TryGetValue(studentId, out AccountStatus? s) || s == null) return "Active";
+        string why = string.IsNullOrWhiteSpace(s.Reason) ? "" : $" – {s.Reason}";
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        if (s.State == "locked") return $"Locked down{why}";
+        if (s.State == "disabled" && s.DisabledUntil > now)
+            return $"Temporarily disabled ({(int)Math.Ceiling((s.DisabledUntil - now) / 60000.0)} min left){why}";
+        return "Active";
+    }
 
     private void RenderDirectoryList(VerticalStackLayout list, Label count)
     {
@@ -1642,7 +1679,7 @@ public partial class AdministratorDashboardPage : ContentPage
                 .OrderBy(item => item.Name).ToList();
             shown = records.Count;
             foreach (StaffStudentRecord record in records)
-                list.Children.Add(BuildDirectoryRecordCard(record.Name, record.StudentId, record.Program, archived, () => StartEditDirectory("student", record.StudentId), () => ToggleStudentArchive(record)));
+                list.Children.Add(BuildDirectoryRecordCard(record.Name, record.StudentId, record.Program, archived, () => StartEditDirectory("student", record.StudentId), () => ToggleStudentArchive(record), isStudent: true));
         }
         else
         {
@@ -1658,7 +1695,7 @@ public partial class AdministratorDashboardPage : ContentPage
             list.Children.Add(CreateNoticeCard($"No {(archived ? "archived" : "current")} {(student ? "student" : "professor")} records match this filter."));
     }
 
-    private View BuildDirectoryRecordCard(string name, string id, string details, bool archived, Action edit, Action toggle)
+    private View BuildDirectoryRecordCard(string name, string id, string details, bool archived, Action edit, Action toggle, bool isStudent = false)
     {
         var body = new VerticalStackLayout { Spacing = 5 };
         body.Children.Add(CreateLabel(name, 15, Color.FromArgb("#232F3E"), FontAttributes.Bold));
@@ -1671,6 +1708,37 @@ public partial class AdministratorDashboardPage : ContentPage
         archiveButton.Clicked += (_, _) => toggle();
         AddWrappingButton(actions, editButton); AddWrappingButton(actions, archiveButton);
         body.Children.Add(actions);
+        if (isStudent)
+        {
+            string state = AccountStateText(id);
+            bool restricted = state != "Active";
+            body.Children.Add(CreateLabel($"Report access: {state}", 12,
+                Color.FromArgb(restricted ? "#D32F2F" : "#155724"), FontAttributes.Bold));
+
+            var access = CreateWrappingButtonRow();
+
+            var disable = CreateButton("Temporarily disable (30 min)", primary: false);
+            disable.Clicked += async (_, _) => await SetAccountAsync(id, name, "disabled",
+                "Disabled by administrator", 30, 1, $"{name} disabled for 30 minutes.");
+
+            var lockdown = CreateButton("Lock down", primary: false);
+            lockdown.Clicked += async (_, _) =>
+            {
+                bool confirm = await DisplayAlertAsync("Lock down account",
+                    $"Lock {name} out completely until you release the account?", "Lock down", "Cancel");
+                if (confirm)
+                    await SetAccountAsync(id, name, "locked", "Locked by administrator", 0, 2, $"{name} locked down.");
+            };
+
+            var release = CreateButton("Release", primary: true);
+            release.IsVisible = restricted;
+            release.Clicked += async (_, _) => await SetAccountAsync(id, name, "active", "", 0, 0, $"{name} released.");
+
+            AddWrappingButton(access, disable);
+            AddWrappingButton(access, lockdown);
+            AddWrappingButton(access, release);
+            body.Children.Add(access);
+        }
         return CreatePaneCard(body);
     }
 
@@ -1707,98 +1775,74 @@ public partial class AdministratorDashboardPage : ContentPage
     private View BuildStaffAccountsPane()
     {
         var content = CreatePaneStack();
-        content.Children.Add(CreateSectionHeading("Staff Accounts", "Hard-coded demo identities only. This does not create production authentication or authorization."));
-        StaffDemoAccount? editing = string.IsNullOrEmpty(_editingStaffId) ? null : StaffDemoAccount.Find(_editingStaffId);
-        var name = CreateEntry(editing?.Name, "e.g. Nurse Carlo Mendoza, RN");
-        var id = CreateEntry(editing?.Id, "e.g. NURSE-02");
-        id.IsReadOnly = editing is not null;
-        var role = new Picker
-        {
-            Title = "Prototype role",
-            ItemsSource = new[] { "School Nurse", "Campus Security", "Administrator" },
-            SelectedItem = editing?.Role ?? "School Nurse",
-            HeightRequest = 48,
-            BackgroundColor = Colors.White,
-            TextColor = Color.FromArgb("#232F3E")
-        };
-        var department = CreateEntry(editing?.Department ?? "Campus Health Clinic", "Department");
-        var password = CreateEntry(editing?.Password, editing is null ? "staff123" : "New password");
-        password.IsPassword = true;
-        var form = new VerticalStackLayout { Spacing = 8 };
-        form.Children.Add(CreateLabel(editing is null ? "Create Local Prototype Account" : $"Update Local Prototype Account ({editing.Id})", 15, Color.FromArgb("#232F3E"), FontAttributes.Bold));
-        form.Children.Add(CreateField("Full Name & Title", name));
-        form.Children.Add(CreateField("Assigned Staff ID", id));
-        form.Children.Add(CreateField("Prototype role (shown behavior only)", role));
-        form.Children.Add(CreateField("Department", department));
-        form.Children.Add(CreateField("Password", password));
-        var actions = CreateWrappingButtonRow();
-        var save = CreateButton(editing is null ? "+ Create Local Prototype Account" : "Save Local Account Updates", primary: true);
-        save.Clicked += (_, _) =>
-        {
-            if (string.IsNullOrWhiteSpace(name.Text) || string.IsNullOrWhiteSpace(id.Text) || string.IsNullOrWhiteSpace(password.Text) || string.IsNullOrWhiteSpace(department.Text) || role.SelectedItem is not string selectedRole)
-            {
-                ShowToast("Complete all staff-account fields.");
-                return;
-            }
-            if (editing is null)
-            {
-                if (!StaffDemoAccount.TryAdd(id.Text, password.Text.Trim(), name.Text, selectedRole, department.Text, out _))
-                {
-                    ShowToast($"Staff ID {id.Text.Trim().ToUpperInvariant()} already exists or required fields are missing.");
-                    return;
-                }
-                ShowToast($"Created local prototype account {id.Text.Trim().ToUpperInvariant()} ({selectedRole}).");
-            }
-            else
-            {
-                editing.Name = name.Text.Trim();
-                editing.Role = selectedRole;
-                editing.Department = department.Text.Trim();
-                editing.Password = password.Text.Trim();
-                editing.Permissions = StaffDemoAccount.GetDefaultPermissions(selectedRole);
-                if (editing.Id == _staffAccount.Id) UpdateSessionHeader();
-                ShowToast($"Updated local prototype account {editing.Id}.");
-            }
-            _editingStaffId = string.Empty;
-            RefreshPortal();
-        };
-        AddWrappingButton(actions, save);
-        if (editing is not null)
-        {
-            var cancel = CreateButton("Cancel", primary: false);
-            cancel.Clicked += (_, _) => { _editingStaffId = string.Empty; RenderActiveTab(); };
-            AddWrappingButton(actions, cancel);
-        }
-        form.Children.Add(actions);
-        content.Children.Add(CreateNoticeCard("Browser/app-only prototype: staff IDs, passwords, and role screens remain in memory. Production identity and authorization require a trusted server."));
-        content.Children.Add(CreatePaneCard(form));
+        content.Children.Add(CreateSectionHeading("Staff Accounts",
+            "Accounts that are not students. A role change takes effect the next time that person logs in."));
+        content.Children.Add(CreateNoticeCard(
+            "Student accounts (6 digits after the dot, like student.000001@...) are set automatically and are not listed. An account appears here after it has logged in once."));
 
-        foreach (StaffDemoAccount account in StaffDemoAccount.DemoAccounts)
+        if (_staffUsers.Count == 0)
+        {
+            content.Children.Add(CreateNoticeCard("No staff accounts found yet."));
+            return content;
+        }
+
+        string[] roles = { "nurse", "security", "admin" };
+        string[] labels = { "School Nurse", "Campus Security", "Administrator" };
+
+        foreach (var user in _staffUsers)
         {
             var body = new VerticalStackLayout { Spacing = 5 };
-            body.Children.Add(CreateLabel(account.Name, 15, Color.FromArgb("#232F3E"), FontAttributes.Bold));
-            body.Children.Add(CreateLabel($"{account.Id} • {account.Role} • {(account.IsActive ? "Active" : "Disabled")}", 12, Color.FromArgb("#37475A"), FontAttributes.Bold));
-            body.Children.Add(CreateLabel($"Department: {account.Department}", 12, Color.FromArgb("#565959")));
-            body.Children.Add(CreateLabel($"Prototype role view: {account.Permissions}", 11.5, Color.FromArgb("#565959")));
-            var actionsRow = CreateWrappingButtonRow();
-            var editButton = CreateButton("Edit", primary: false);
-            editButton.Clicked += (_, _) => { _editingStaffId = account.Id; RenderActiveTab(); };
-            AddWrappingButton(actionsRow, editButton);
-            if (account.Id != _staffAccount.Id)
+            body.Children.Add(CreateLabel(user.Email, 15, Color.FromArgb("#232F3E"), FontAttributes.Bold));
+            int current = Array.IndexOf(roles, user.Role);
+            body.Children.Add(CreateLabel($"Role: {(current >= 0 ? labels[current] : "No role assigned")}",
+                12, Color.FromArgb("#37475A"), FontAttributes.Bold));
+
+            var row = CreateWrappingButtonRow();
+            for (int i = 0; i < roles.Length; i++)
             {
-                var toggle = CreateButton(account.IsActive ? "Disable" : "Enable", primary: false);
-                toggle.Clicked += (_, _) =>
-                {
-                    account.IsActive = !account.IsActive;
-                    RenderActiveTab();
-                    ShowToast($"{account.Id} {(account.IsActive ? "enabled" : "disabled")}.");
-                };
-                AddWrappingButton(actionsRow, toggle);
+                string newRole = roles[i];
+                string label = labels[i];
+                var chip = CreateButton(label, primary: current == i);
+                chip.Clicked += async (_, _) => await ChangeRoleAsync(user.Uid, user.Email, newRole, label);
+                AddWrappingButton(row, chip);
             }
-            body.Children.Add(actionsRow);
+            body.Children.Add(row);
             content.Children.Add(CreatePaneCard(body));
         }
         return content;
+    }
+
+    private async Task RefreshStaffUsersAsync()
+    {
+        try
+        {
+            if (FirebaseService.Instance == null) return;
+            _staffUsers = await FirebaseService.Instance.LoadStaffUsersAsync();
+            if (_activeTab == "staff") RenderActiveTab();
+        }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+    }
+
+    private async Task ChangeRoleAsync(string uid, string email, string role, string label)
+    {
+        var fb = FirebaseService.Instance;
+        if (fb == null) return;
+        if (uid == fb.Uid && role != "admin")
+        {
+            ShowToast("You can't remove your own admin role.");
+            return;
+        }
+        try
+        {
+            await fb.SetUserRoleAsync(uid, role);
+            await RefreshStaffUsersAsync();
+            ShowToast($"{email} is now {label}.");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+            ShowToast("Could not change the role.");
+        }
     }
 
     // ------------------------------------------------------------

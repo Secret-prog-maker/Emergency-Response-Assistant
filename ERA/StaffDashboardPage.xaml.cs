@@ -15,7 +15,6 @@ public partial class StaffDashboardPage : ContentPage
     {
         ("alerts", "Live Alerts"),
         ("students", "Student Info"),
-        ("professors", "Professor Info"),
         ("history", "History & Logs")
     };
 
@@ -251,6 +250,22 @@ public partial class StaffDashboardPage : ContentPage
         _activeTab = tabKey;
         BuildPortalTabs();
         RenderActiveTab();
+        if (tabKey == "students") _ = RefreshStudentsAsync();
+    }
+
+    private async Task RefreshStudentsAsync()
+    {
+        try
+        {
+            if (FirebaseService.Instance != null)
+                await FirebaseService.Instance.LoadStudentsAsync();
+            if (_activeTab == "students")
+                RenderActiveTab();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
     }
 
     private void EnsureAllowedActiveTab()
@@ -462,8 +477,9 @@ public partial class StaffDashboardPage : ContentPage
         }
 
         List<string> responders = StaffDemoAccount.DemoAccounts
-            .Where(account => account.IsActive
-                && !(_staffAccount.Role == "School Nurse" && account.Role == "Campus Security"))
+.Where(account => account.IsActive
+    && account.Id.Contains('@')
+    && !(_staffAccount.Role == "School Nurse" && account.Role == "Campus Security"))
             .Select(account => account.Name)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
@@ -809,11 +825,6 @@ public partial class StaffDashboardPage : ContentPage
         var strandsButton = CreateButton("Strands", _studentProgramType == "strand");
         foreach (Button button in new[] { allProgramsButton, coursesButton, strandsButton })
         AddWrappingButton(programTypeButtons, button);
-
-        //var health = CreateButton("Health Profile", primary: false);
-        //health.Clicked += async (_, _) => await ShowHealthProfileAsync(student.StudentId, student.Name);
-        //AddWrappingButton(actions, health);
-
         var programPicker = new Picker { Title = "Choose a course or strand", HeightRequest = 48, BackgroundColor = Colors.White, TextColor = Color.FromArgb("#232F3E") };
         var programHint = CreateLabel("Choose Courses or Strands above to open a program dropdown, or keep All Programs selected.", 12, Color.FromArgb("#565959"));
         var programBrowserContent = new VerticalStackLayout { Spacing = 9 };
@@ -896,6 +907,9 @@ public partial class StaffDashboardPage : ContentPage
                     var more = CreateButton("More Info", primary: false);
                     more.Clicked += (_, _) => _medicalRecordDialog.ShowStudent(student);
                     AddWrappingButton(actions, more);
+                    var health = CreateButton("Health Profile", primary: false);
+                    health.Clicked += async (_, _) => await ShowHealthProfileAsync(student.StudentId, student.Name);
+                    AddWrappingButton(actions, health);
                     details.Children.Add(actions);
                     foreach (IncidentReportRecord report in linked)
                     {

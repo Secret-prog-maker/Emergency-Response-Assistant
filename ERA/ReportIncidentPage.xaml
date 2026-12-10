@@ -27,7 +27,7 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="7" />
                 </Border.StrokeShape>
-                <Image Source="era_logo.png" WidthRequest="58" HeightRequest="22" Aspect="AspectFit" />
+                <Image Source="era_logo.png" WidthRequest="50" HeightRequest="45" Aspect="AspectFit" />
             </Border>
             <Label Grid.Column="2" Margin="11,0,0,0" Text="Request Help" FontSize="17.5" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
         </Grid>

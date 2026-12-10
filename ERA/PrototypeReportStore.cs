@@ -183,7 +183,7 @@ namespace ERA
             : Status switch
             {
                 "New" => "Report submitted",
-                "Acknowledged" => "Received by clinic",
+                "Acknowledged" => "Received",
                 "Responding" => "Responder on the way",
                 "Assistance provided" => "Assistance provided",
                 "Resolved" => "Resolved",
