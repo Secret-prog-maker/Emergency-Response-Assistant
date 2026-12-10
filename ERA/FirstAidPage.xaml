@@ -18,7 +18,7 @@
                 <Image Source="era_logo.png" WidthRequest="50" HeightRequest="45" Aspect="AspectFit" />
             </Border>
             <Label Grid.Column="1" Margin="11,0,0,0" Text="First-aid Guide" FontSize="17.5" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
-            <Button Grid.Column="2" Text="FL" WidthRequest="44" HeightRequest="44" MinimumWidthRequest="44" MinimumHeightRequest="44" Padding="0" CornerRadius="22" BorderWidth="2" BorderColor="White" BackgroundColor="#FF9900" TextColor="#232F3E" FontSize="13.5" FontAttributes="Bold" AutomationProperties.Name="Student profile" Clicked="OnProfileClicked" />
+            <Button Grid.Column="2" x:Name="ProfileButton" Text="FL" WidthRequest="44" HeightRequest="44" MinimumWidthRequest="44" MinimumHeightRequest="44" Padding="0" CornerRadius="22" BorderWidth="2" BorderColor="White" BackgroundColor="#FF9900" TextColor="#232F3E" FontSize="13.5" FontAttributes="Bold" AutomationProperties.Name="Student profile" Clicked="OnProfileClicked" />
         </Grid>
         <BoxView Grid.Row="1" HeightRequest="3" BackgroundColor="#FF9900" />
 

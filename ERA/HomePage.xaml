@@ -47,6 +47,7 @@
 
             <Button
                 Grid.Column="2"
+                x:Name="ProfileButton"
                 Text="FL"
                 WidthRequest="44"
                 HeightRequest="44"
@@ -85,6 +86,7 @@
                     Margin="0,0,0,6" />
 
                 <Label
+                    x:Name="GreetingLabel"
                     Text="Hi, Student"
                     FontSize="26"
                     FontAttributes="Bold"

@@ -116,6 +116,11 @@
                                     Completed="OnStudentPasswordCompleted"
                                     AutomationProperties.Name="Password" />
                                 </Border>
+                                
+                                <HorizontalStackLayout Spacing="6" Margin="0,0,0,14">
+                                    <CheckBox x:Name="RememberCheck" Color="{StaticResource BrandDark}" />
+                                    <Label Text="Remember my password" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource BrandDark}" />
+                                </HorizontalStackLayout>
 
                                 <Button
                                 Text="Login"
@@ -175,7 +180,6 @@
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,0,14">
                                     <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
                                         <Label Text="Staff Portal" FontSize="21" FontAttributes="Bold" TextColor="{StaticResource BrandDark}" />
-                                        <Label Text="Local prototype staff sign-in" FontSize="12.5" TextColor="{StaticResource MutedText}" />
                                     </VerticalStackLayout>
                                     <Button
                                         Grid.Column="1"
@@ -233,6 +237,11 @@
                                         Completed="OnAdminPasswordCompleted"
                                         AutomationProperties.Name="Password" />
                                 </Border>
+                                
+                                <HorizontalStackLayout Spacing="6" Margin="0,0,0,14">
+                                    <CheckBox x:Name="AdminRememberCheck" Color="{StaticResource BrandDark}" />
+                                    <Label Text="Remember my password" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource BrandDark}" />
+                                </HorizontalStackLayout>
 
                                 <Border
                                     x:Name="AdminAuthErrorBox"
@@ -246,13 +255,13 @@
                                         <RoundRectangle CornerRadius="8" />
                                     </Border.StrokeShape>
                                     <Label
-                                        Text="Staff ID or password did not match the local prototype account list."
+                                        Text="email or password is incorrect"
                                         FontSize="12"
                                         TextColor="#7F1D1D" />
                                 </Border>
 
                                 <Button
-                                    Text="Open prototype staff portal"
+                                    Text="Login"
                                     Style="{StaticResource PrimaryButtonStyle}"
                                     MinimumHeightRequest="48"
                                     Margin="0,0,0,14"

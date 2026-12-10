@@ -10,7 +10,16 @@ public partial class HomePage : ContentPage
 		InitializeComponent();
         _fb = fb;
         UpdateHomeDate();
+        ProfileButton.Text = FirebaseService.Instance?.Initials ?? "S";
 
+    }
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        string name = FirebaseService.Instance?.Name ?? "";
+        string first = name.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "Student";
+        GreetingLabel.Text = $"Hi, {first}";
     }
 
     private void UpdateHomeDate()

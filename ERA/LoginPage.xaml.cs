@@ -11,8 +11,28 @@ public partial class LoginPage : ContentPage
         NavigationPage.SetHasNavigationBar(this, false);
     }
 
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
 
-    //STUDENT
+        var student = await RememberedLogin.LoadAsync("student");
+        if (student != null)
+        {
+            EmailEntry.Text = student.Value.Email;
+            PasswordEntry.Text = student.Value.Password;
+            RememberCheck.IsChecked = true;
+        }
+
+        var admin = await RememberedLogin.LoadAsync("admin");
+        if (admin != null)
+        {
+            AdminUsernameEntry.Text = admin.Value.Email;
+            AdminPasswordEntry.Text = admin.Value.Password;
+            AdminRememberCheck.IsChecked = true;
+        }
+    }
+
+    // ---------------- STUDENT ----------------
 
     private void OnStudentIdCompleted(object sender, EventArgs e)
     {
@@ -23,7 +43,6 @@ public partial class LoginPage : ContentPage
     {
         await SubmitStudentLoginAsync();
     }
-
 
     private async void OnLoginButtonClicked(object sender, EventArgs e)
     {
@@ -44,12 +63,19 @@ public partial class LoginPage : ContentPage
                 await DisplayAlertAsync("Wrong login", "Please use the staff login.", "OK");
                 return;
             }
+
             string? block = await _fb.GetAccessBlockAsync();
             if (block != null)
             {
                 await DisplayAlertAsync("Account restricted", block, "OK");
                 return;
             }
+
+            // Remember the login only after it fully succeeded
+            if (RememberCheck.IsChecked)
+                await RememberedLogin.SaveAsync("student", EmailEntry.Text?.Trim() ?? "", PasswordEntry.Text ?? "");
+            else
+                RememberedLogin.Clear("student");
 
             PrototypeReportStore.SetCurrentStudent(_fb.StudentId, _fb.Name);
             try { await _fb.SaveStudentRecordAsync(); }
@@ -77,20 +103,21 @@ public partial class LoginPage : ContentPage
         }
     }
 
+    // ---------------- ADMIN / STAFF ----------------
 
-
-
-
-
-
-
-
-    //ADMIN
-
-    private void OnAdminLoginLinkClicked(object sender, EventArgs e)
+    private async void OnAdminLoginLinkClicked(object sender, EventArgs e)
     {
         AdminAuthErrorBox.IsVisible = false;
         AdminPopupOverlay.IsVisible = true;
+
+        var admin = await RememberedLogin.LoadAsync("admin");
+        if (admin != null)
+        {
+            AdminUsernameEntry.Text = admin.Value.Email;
+            AdminPasswordEntry.Text = admin.Value.Password;
+            AdminRememberCheck.IsChecked = true;
+        }
+
         AdminUsernameEntry.Focus();
     }
 
@@ -121,7 +148,6 @@ public partial class LoginPage : ContentPage
         await AuthenticateStaffDemoAsync();
     }
 
-
     private async Task AuthenticateStaffDemoAsync()
     {
         AdminAuthErrorBox.IsVisible = false;
@@ -136,10 +162,10 @@ public partial class LoginPage : ContentPage
         }
         catch (Exception ex)
         {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
             AdminAuthErrorBox.IsVisible = true;
             AdminPasswordEntry.Text = string.Empty;
             AdminPasswordEntry.Focus();
-            System.Diagnostics.Debug.WriteLine(ex.Message);
             return;
         }
 
@@ -159,6 +185,12 @@ public partial class LoginPage : ContentPage
             return;
         }
 
+        // Remember the staff login only after it succeeded and is a valid staff account
+        if (AdminRememberCheck.IsChecked)
+            await RememberedLogin.SaveAsync("admin", email, password);
+        else
+            RememberedLogin.Clear("admin");
+
         string staffDepartment = role switch
         {
             "nurse" => "Campus Health Clinic",
@@ -166,43 +198,67 @@ public partial class LoginPage : ContentPage
             _ => "School Administration"
         };
 
-        StaffDemoAccount? profile = StaffDemoAccount.Find(email);
-        if (profile is null)
+        try
         {
-            StaffDemoAccount.TryAdd(email, "firebase", email.Split('@')[0],
-                staffRole, staffDepartment, out profile);
+            StaffDemoAccount? profile = StaffDemoAccount.Find(email);
+            if (profile is null)
+            {
+                StaffDemoAccount.TryAdd(email, "firebase", email.Split('@')[0],
+                    staffRole, staffDepartment, out profile);
+            }
+            else
+            {
+                profile.Role = staffRole;
+                profile.Department = staffDepartment;
+                profile.Permissions = StaffDemoAccount.GetDefaultPermissions(staffRole);
+                profile.IsActive = true;
+            }
+
+            StaffDemoAccount.Current = profile;
         }
-        else
+        catch (Exception ex)
         {
-            profile.Role = staffRole;
-            profile.Department = staffDepartment;
-            profile.Permissions = StaffDemoAccount.GetDefaultPermissions(staffRole);
-            profile.IsActive = true;
+            System.Diagnostics.Debug.WriteLine(ex.ToString());
+            await DisplayAlertAsync("Could not sign in", "The staff profile could not be loaded. Please try again.", "OK");
+            return;
         }
 
-        StaffDemoAccount.Current = profile;
-
-        if (role == "nurse" || role == "security" || role == "admin")
+        try
+        {
             await _fb.StartNurseListenerAsync();
-
-        ContentPage roleDashboard = role switch
+        }
+        catch (Exception ex)
         {
-            "nurse" => new SchoolNurseDashboardPage(),
-            "security" => new CampusSecurityDashboardPage(),
-            _ => new AdministratorDashboardPage()
-        };
+            // keep going so the dashboard can still open
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
 
-        var dashboardNavigation = new NavigationPage(roleDashboard)
+        try
         {
-            BarBackgroundColor = Color.FromArgb("#232F3E"),
-            BarTextColor = Colors.White
-        };
+            ContentPage roleDashboard = role switch
+            {
+                "nurse" => new SchoolNurseDashboardPage(),
+                "security" => new CampusSecurityDashboardPage(),
+                _ => new AdministratorDashboardPage()
+            };
 
-        if (Shell.Current is not null)
-            await Shell.Current.Navigation.PushModalAsync(dashboardNavigation);
-        else
-            await Navigation.PushModalAsync(dashboardNavigation);
+            var dashboardNavigation = new NavigationPage(roleDashboard)
+            {
+                BarBackgroundColor = Color.FromArgb("#232F3E"),
+                BarTextColor = Colors.White
+            };
 
-        AdminPopupOverlay.IsVisible = false;
+            if (Shell.Current is not null)
+                await Shell.Current.Navigation.PushModalAsync(dashboardNavigation);
+            else
+                await Navigation.PushModalAsync(dashboardNavigation);
+
+            AdminPopupOverlay.IsVisible = false;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.ToString());
+            await DisplayAlertAsync("Could not open the dashboard", "Something went wrong. Please try again.", "OK");
+        }
     }
 }

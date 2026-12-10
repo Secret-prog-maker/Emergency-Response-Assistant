@@ -41,7 +41,7 @@
                 <Grid RowDefinitions="Auto,4">
                     <Image
                         Grid.Row="0"
-                        Source="era_logo.png"
+                        Source="era_logo.png"   
                         WidthRequest="210"
                         HeightRequest="73"
                         Margin="36,28,36,28"

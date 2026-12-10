@@ -5,7 +5,8 @@ public partial class FirstAidPage : ContentPage
 	public FirstAidPage()
 	{
 		InitializeComponent();
-	}
+        ProfileButton.Text = FirebaseService.Instance?.Initials ?? "S";
+    }
 
     private void ShowGuide(
             string title,

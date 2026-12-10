@@ -7,7 +7,8 @@ public partial class MyReportsPage : ContentPage
     public MyReportsPage()
 	{
 		InitializeComponent();
-	}
+        ProfileButton.Text = FirebaseService.Instance?.Initials ?? "S";
+    }
 
     protected override void OnAppearing()
     {
